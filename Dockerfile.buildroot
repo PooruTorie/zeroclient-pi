@@ -1,0 +1,13 @@
+FROM debian:bookworm-slim
+
+RUN apt-get update && apt-get install -y \
+    build-essential cpio rsync unzip wget git python3 \
+    bison flex texinfo libncurses5-dev bc sudo file && \
+    rm -rf /var/lib/apt/lists/*
+
+WORKDIR /workspace
+
+COPY ./entry.buildroot /entry.buildroot
+RUN chmod +x /entry.buildroot
+
+ENTRYPOINT ["/entry.buildroot"]

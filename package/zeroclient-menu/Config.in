@@ -1,0 +1,4 @@
+config BR2_PACKAGE_ZEROCLIENT_MENU
+    bool "Zero Client Menu App"
+    help
+      Simple terminal menu for SSH/RDP/VNC connections
